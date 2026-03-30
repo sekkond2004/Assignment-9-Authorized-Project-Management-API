@@ -10,32 +10,28 @@ async function seedDatabase() {
         // Create sample users
         const hashedPassword = await bcrypt.hash('password123', 10);
         
+
         const users = await User.bulkCreate([
             {
                 name: 'John Employee',
                 email: 'john@company.com',
-                password: hashedPassword
-                // TODO: Add role: 'employee'
-
-
+                password: hashedPassword,
+                role: 'employee'
             },
             {
                 name: 'Sarah Manager',
                 email: 'sarah@company.com',
-                password: hashedPassword
-                // TODO: Add role: 'manager'
-
-
+                password: hashedPassword,
+                role: 'manager'
             },
             {
                 name: 'Mike Admin',
                 email: 'mike@company.com',
-                password: hashedPassword
-                // TODO: Add role: 'admin'
-
-                
+                password: hashedPassword,
+                role: 'admin'
             }
         ]);
+
 
         // Create sample projects
         const projects = await Project.bulkCreate([
